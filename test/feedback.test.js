@@ -39,6 +39,20 @@ test('publishes commanded course (Heading-To-Steer) as target', () => {
   assert.ok(withTarget, 'target update emitted')
 })
 
+test('reads the camelCase field names current servers send', () => {
+  const app = mockApp()
+  const p = new AutopilotProvider(app, { deviceId: '711c' })
+  p.handlePGN127237({
+    steeringMode: 'Heading Control Standalone',
+    headingToSteerCourse: 1.5865,
+    offHeadingLimitExceeded: 'Yes'
+  })
+  assert.strictEqual(p.state.mode, 'auto')
+  assert.ok(app.apUpdates.find((u) => u.target === 1.5865), 'target update emitted')
+  const alarm = app.apUpdates.find((u) => u.alarm && u.alarm.path === 'heading')
+  assert.strictEqual(alarm.alarm.value.state, 'alarm')
+})
+
 test('emits and clears standard alarms edge-triggered', () => {
   const app = mockApp()
   const p = new AutopilotProvider(app, { deviceId: '711c' })

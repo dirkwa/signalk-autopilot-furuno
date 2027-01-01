@@ -42,7 +42,7 @@ The switch comes at the wheel-over point so that a turn at the pilot's rate join
 - **`autopilotUpdate(deviceId, apInfo)` only accepts** the keys `mode`, `state`, `target`, `engaged`, `options`, `actions`, `alarm`. Anything else (e.g. `heading`, `rudderAngle`) is silently dropped — those already live on standard paths, so don't republish them here.
 - **Alarms** are emitted as `autopilotUpdate(id, { alarm: { path, value } })` where `path` ∈ `{waypointAdvance, waypointArrival, routeComplete, xte, heading, wind}`; the server publishes them to `notifications.steering.autopilot.<path>`. Non-standard alarms use `handleMessage` directly.
 - **`getData` option shapes are strict**: `states` must be `[{ name, engaged }]` objects (not strings); `action.id` must be one of `dodge | tack | gybe | courseCurrentPoint | courseNextPoint`.
-- **Field names are canboat Title-Case** (`"Steering Mode"`, `"Heading-To-Steer (Course)"`) because the server runs canboatjs with `useCamelCompat=false`. Use the tolerant `field()` helper (accepts Title-Case and camelCase) rather than reading a fixed spelling.
+- **Field names are canboat's camelCase Ids** (`steeringMode`, `headingToSteerCourse`) on current servers; older ones sent the Title-Case names (`"Steering Mode"`, `"Heading-To-Steer (Course)"`), and `useCamelCompat` sends both. Use the tolerant `field()` helper with both spellings, and take the Id from canboat's definition instead of deriving it from the name: a wrong one fails silently.
 
 ## Commands (experimental, off by default)
 
