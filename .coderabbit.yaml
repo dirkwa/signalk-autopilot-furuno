@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+# Keeps the account-level settings for everything not set here.
+inheritance: true
+language: en-US
+
+reviews:
+  profile: assertive
+  auto_review:
+    enabled: true
+    auto_incremental_review: true
+    drafts: false
+    ignore_title_keywords:
+      - "[skip review]"
+      - "WIP"
+    ignore_usernames:
+      - "dependabot[bot]"
+      - "github-actions[bot]"
+
+  path_instructions:
+    - path: "**/*"
+      instructions: |
+        Signal K server plugin: autopilot provider for the Furuno NavPilot over
+        NMEA 2000. AGENTS.md holds the reasons behind the design; read it
+        before suggesting a simplification.
+
+        - Plain CommonJS on Node 22 and newer, no build step. Do not suggest
+          TypeScript, ES modules or a bundler.
+        - Zero runtime dependencies, which the license relies on. Flag any
+          entry added to `dependencies`.
+        - Flag comments that restate the code. A comment says why.
+        - Versions are bumped by release-please only. Flag a changed `version`
+          in any other pull request.
+
+    - path: "lib/**"
+      instructions: |
+        - Every method that sends a command to the pilot calls
+          `requireCommands()` first. Flag a path that reaches `N2KCommands`
+          without it: this steers a boat.
+        - Fields of received PGNs are read with `field()`, naming both
+          canboat's Id and the older Title-Case name. A wrong Id fails
+          silently, so check it against canboat's definition of the PGN.
+        - `autopilotUpdate()` keeps only `mode`, `state`, `target`, `engaged`,
+          `options`, `actions` and `alarm`. Flag any other key.
+        - The set course comes with a reference, true or magnetic. Flag code
+          that mixes the two.
+
+    - path: "{LICENSE.md,LICENSE-MIT-through-v0.1.0.txt}"
+      instructions: |
+        The license is the copyright holder's decision. Do not suggest another
+        one and do not suggest edits to either file.
