@@ -5,7 +5,7 @@
 
 const AutopilotProvider = require('./lib/AutopilotProvider')
 
-module.exports = function(app) {
+module.exports = function (app) {
   const plugin = {
     id: 'signalk-autopilot-furuno',
     name: 'Furuno NavPilot-711C Autopilot Provider',
@@ -14,13 +14,13 @@ module.exports = function(app) {
 
   let autopilotProvider = null
 
-  plugin.start = function(settings) {
+  plugin.start = function (settings) {
     try {
       app.debug('Starting Furuno NavPilot-711C plugin')
-      
+
       autopilotProvider = new AutopilotProvider(app, settings)
       autopilotProvider.start()
-      
+
       app.setPluginStatus('Started')
     } catch (error) {
       const errorMsg = 'Failed to start: ' + error.message
@@ -30,15 +30,15 @@ module.exports = function(app) {
     }
   }
 
-  plugin.stop = function() {
+  plugin.stop = function () {
     try {
       app.debug('Stopping Furuno NavPilot-711C plugin')
-      
+
       if (autopilotProvider) {
         autopilotProvider.stop()
         autopilotProvider = null
       }
-      
+
       app.setPluginStatus('Stopped')
     } catch (error) {
       app.error('Error stopping: ' + error.message)
@@ -74,7 +74,7 @@ module.exports = function(app) {
         title: 'Advertise Signal K as NavPilot NAV data source',
         description:
           'Broadcasts a PGN 126464 transmit list with 129283/129284/129285 so the NavPilot ' +
-          'offers Signal K\'s NMEA 2000 interface under Menu > Other Menu > NAV Option > Source. ' +
+          "offers Signal K's NMEA 2000 interface under Menu > Other Menu > NAV Option > Source. " +
           'Needed for NAV mode to follow a destination or route set in Signal K.',
         default: true
       },

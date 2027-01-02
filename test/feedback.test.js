@@ -34,7 +34,10 @@ test('maps PGN 127237 Steering Mode to autopilot mode/engaged/state', () => {
 test('publishes commanded course (Heading-To-Steer) as target', () => {
   const app = mockApp()
   const p = new AutopilotProvider(app, { deviceId: '711c' })
-  p.handlePGN127237({ 'Steering Mode': 'Heading Control Standalone', 'Heading-To-Steer (Course)': 1.5708 })
+  p.handlePGN127237({
+    'Steering Mode': 'Heading Control Standalone',
+    'Heading-To-Steer (Course)': 1.5708
+  })
   const withTarget = app.apUpdates.find((u) => u.target === 1.5708)
   assert.ok(withTarget, 'target update emitted')
 })
@@ -48,7 +51,10 @@ test('reads the camelCase field names current servers send', () => {
     offHeadingLimitExceeded: 'Yes'
   })
   assert.strictEqual(p.state.mode, 'auto')
-  assert.ok(app.apUpdates.find((u) => u.target === 1.5865), 'target update emitted')
+  assert.ok(
+    app.apUpdates.find((u) => u.target === 1.5865),
+    'target update emitted'
+  )
   const alarm = app.apUpdates.find((u) => u.alarm && u.alarm.path === 'heading')
   assert.strictEqual(alarm.alarm.value.state, 'alarm')
 })
@@ -95,7 +101,11 @@ test('experimental commands emit Furuno command PGNs', async () => {
   const app = mockApp()
   const sent = []
   app.on('nmea2000JsonOut', (pgn) => sent.push(pgn.pgn))
-  const p = new AutopilotProvider(app, { deviceId: '711c', experimentalCommands: true, deviceAddress: 11 })
+  const p = new AutopilotProvider(app, {
+    deviceId: '711c',
+    experimentalCommands: true,
+    deviceAddress: 11
+  })
   const prov = p.getProvider()
   p.state.mode = 'auto'
   await prov.setTarget(1.5708, '711c')

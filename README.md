@@ -30,12 +30,12 @@ source. Signal K can be that source:
 3. On the NavPilot, select Signal K's NMEA 2000 interface as NAV data source:
    **Menu → Other Menu → NAV Option → Source**. Devices are listed as `NMEA 20:<id>`; the entry
    for the gateway Signal K transmits through appears once this plugin is running. Set it as
-   Source1 or Source2 — with *Data Source: Both* another navigator (e.g. TimeZero) stays usable
+   Source1 or Source2 — with _Data Source: Both_ another navigator (e.g. TimeZero) stays usable
    as the other source.
 4. Set a destination in Signal K, then press **NAV** on the NavPilot and confirm with the
    **ENTER** knob.
 
-Without step 3 the NavPilot ignores Signal K's navigation data and raises *No nav data* shortly
+Without step 3 the NavPilot ignores Signal K's navigation data and raises _No nav data_ shortly
 after NAV is engaged.
 
 ### Routes
@@ -48,7 +48,7 @@ behind the boat when NAV is engaged.
 
 #### Turning onto the next leg
 
-The plugin switches at the *wheel-over point*: early enough before the waypoint that a turn at the
+The plugin switches at the _wheel-over point_: early enough before the waypoint that a turn at the
 pilot's rate (**Pilot turn rate in NAV**, default 2.2°/s) brings the boat onto the next leg without
 swinging past it. The next leg keeps running from the waypoint, so the boat starts its turn on the
 inside of that leg and comes onto it smoothly. The switch distance grows with the course change and
@@ -57,13 +57,13 @@ the boat's speed.
 A turn at a finite rate always cuts the corner: the boat passes inside the waypoint. With the default
 turn rate and a 25 m arrival circle, roughly:
 
-| Course change | At 6 kn: switch before / passes inside the waypoint | At 3 kn |
-|---|---|---|
-| 30° | 25 m / 3 m | 25 m / 3 m |
-| 45° | 33 m / 7 m | 25 m / 5 m |
-| 60° | 46 m / 12 m | 25 m / 7 m |
-| 90° | 80 m / 33 m | 40 m / 17 m |
-| 110° | 115 m / 60 m | 57 m / 30 m |
+| Course change | At 6 kn: switch before / passes inside the waypoint | At 3 kn     |
+| ------------- | --------------------------------------------------- | ----------- |
+| 30°           | 25 m / 3 m                                          | 25 m / 3 m  |
+| 45°           | 33 m / 7 m                                          | 25 m / 5 m  |
+| 60°           | 46 m / 12 m                                         | 25 m / 7 m  |
+| 90°           | 80 m / 33 m                                         | 40 m / 17 m |
+| 110°          | 115 m / 60 m                                        | 57 m / 30 m |
 
 These are ideal turns. The NavPilot reacts a few seconds late and approaches a new leg at no more than
 about 45°, so on sharp turns it cuts across a little more than the table shows.
@@ -85,8 +85,8 @@ arrival circle and the passing of the waypoint.
 
 A waypoint passed outside both the wheel-over point and the arrival circle is switched on passing it,
 and the new leg then starts at the boat. Waypoints closer together than the switch distance are each
-passed rather than skipped, and the route ends at its last waypoint. Freeboard-SK's own *Auto-advance
-to next point on arrival* is not needed.
+passed rather than skipped, and the route ends at its last waypoint. Freeboard-SK's own _Auto-advance
+to next point on arrival_ is not needed.
 
 ## Remote command (experimental, off by default)
 
@@ -96,13 +96,12 @@ and may do nothing, so they are gated behind the `experimentalCommands` setting 
 default. The Simrad PGN 130850 an earlier version used is inert, and the standard PGN 126208 is
 ignored by the pilot. "Adjust ±N°" is sent as an absolute course (there is no relative-course PGN).
 
-
 # Known Limitations
 
 ## WIND-Mode
-- Furuno FAP-7002 does not support wind mode remote
-https://www.furuno.it/docs/OPERATOR_MANUAL/OME45120D_TZT9F_12F_16F_19F.pdf
 
+- Furuno FAP-7002 does not support wind mode remote
+  https://www.furuno.it/docs/OPERATOR_MANUAL/OME45120D_TZT9F_12F_16F_19F.pdf
 
 # License
 

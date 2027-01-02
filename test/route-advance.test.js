@@ -39,7 +39,13 @@ function mockApp(course) {
 function routeCourse(overrides = {}) {
   return {
     arrivalCircle: 100,
-    activeRoute: { href: '/resources/routes/r1', name: 'test', pointIndex: 1, pointTotal: 3, reverse: false },
+    activeRoute: {
+      href: '/resources/routes/r1',
+      name: 'test',
+      pointIndex: 1,
+      pointTotal: 3,
+      reverse: false
+    },
     previousPoint: { position: P0 },
     nextPoint: { position: P1 },
     ...overrides
@@ -68,7 +74,9 @@ test('advances to the next point inside the arrival circle', async () => {
 
   assert.strictEqual(await adv.check({ latitude: 0.0085, longitude: 0 }), false, '~167 m out')
   assert.strictEqual(await adv.check({ latitude: 0.0095, longitude: 0 }), true, '~56 m out')
-  assert.deepStrictEqual(app.activations, [{ href: '/resources/routes/r1', pointIndex: 2, reverse: false }])
+  assert.deepStrictEqual(app.activations, [
+    { href: '/resources/routes/r1', pointIndex: 2, reverse: false }
+  ])
 })
 
 test('advances when the waypoint is passed outside the arrival circle', async () => {
@@ -124,7 +132,7 @@ test('keeps the leg from the reached waypoint when switching in the zone', async
   assert.deepStrictEqual(emitted, [], 'no restart at the vessel')
 })
 
-test('starts the new leg at the server\'s current vessel position', async () => {
+test("starts the new leg at the server's current vessel position", async () => {
   const app = mockApp(routeCourse())
   const moved = { latitude: 0.0096, longitude: 0.0001 }
   app.getSelfPath = (path) => (path === 'navigation.position' ? { value: moved } : undefined)
@@ -140,8 +148,15 @@ test('starts the new leg at the server\'s current vessel position', async () => 
 test('prefers the server restartCourse for the new leg when it is offered', async () => {
   const app = mockApp(routeCourse())
   let restarts = 0
-  app.restartCourse = async () => { restarts++ }
-  app.courseApi = { courseInfo: { nextPoint: {} }, emitCourseInfo: () => { throw new Error('not used') } }
+  app.restartCourse = async () => {
+    restarts++
+  }
+  app.courseApi = {
+    courseInfo: { nextPoint: {} },
+    emitCourseInfo: () => {
+      throw new Error('not used')
+    }
+  }
   const adv = new RouteAdvancer(app, { minIntervalMs: 0 })
   assert.strictEqual(await passWide(adv), true)
   assert.strictEqual(restarts, 1)
@@ -155,9 +170,11 @@ test('still advances when the server offers no way to restart the leg', async ()
 })
 
 test('does not advance from the last point or without a route', async () => {
-  const last = mockApp(routeCourse({
-    activeRoute: { href: '/resources/routes/r1', pointIndex: 2, pointTotal: 3 }
-  }))
+  const last = mockApp(
+    routeCourse({
+      activeRoute: { href: '/resources/routes/r1', pointIndex: 2, pointTotal: 3 }
+    })
+  )
   assert.strictEqual(await new RouteAdvancer(last, { minIntervalMs: 0 }).check(P1), false)
 
   const goto = mockApp(routeCourse({ activeRoute: null }))
@@ -181,7 +198,10 @@ test('advances once per point while the course update is pending', async () => {
   })
   await adv.check({ latitude: 0.0185, longitude: 0 })
   await adv.check({ latitude: 0.0195, longitude: 0 })
-  assert.deepStrictEqual(app.activations.map((a) => a.pointIndex), [2, 3])
+  assert.deepStrictEqual(
+    app.activations.map((a) => a.pointIndex),
+    [2, 3]
+  )
 })
 
 test('retries when activating the next point fails', async () => {
@@ -198,9 +218,11 @@ test('retries when activating the next point fails', async () => {
 })
 
 test('does not skip a close waypoint whose arrival circle it is already in', async () => {
-  const app = mockApp(routeCourse({
-    activeRoute: { href: '/resources/routes/r1', pointIndex: 1, pointTotal: 4 }
-  }))
+  const app = mockApp(
+    routeCourse({
+      activeRoute: { href: '/resources/routes/r1', pointIndex: 1, pointTotal: 4 }
+    })
+  )
   const adv = new RouteAdvancer(app, { minIntervalMs: 0 })
   assert.strictEqual(await approach(adv), true)
 
@@ -213,31 +235,54 @@ test('does not skip a close waypoint whose arrival circle it is already in', asy
   })
   assert.strictEqual(await adv.check({ latitude: 0.0096, longitude: 0 }), false, 'P2 not skipped')
   assert.strictEqual(await adv.check({ latitude: 0.01035, longitude: 0 }), false)
-  assert.strictEqual(await adv.check({ latitude: 0.01045, longitude: 0 }), true, 'advances on passing P2')
-  assert.deepStrictEqual(app.activations.map((a) => a.pointIndex), [2, 3])
+  assert.strictEqual(
+    await adv.check({ latitude: 0.01045, longitude: 0 }),
+    true,
+    'advances on passing P2'
+  )
+  assert.deepStrictEqual(
+    app.activations.map((a) => a.pointIndex),
+    [2, 3]
+  )
 })
 
 test('handles a leg across the antimeridian', async () => {
-  const app = mockApp(routeCourse({
-    previousPoint: { position: { latitude: 0, longitude: 179.99 } },
-    nextPoint: { position: { latitude: 0, longitude: -179.9995 } }
-  }))
+  const app = mockApp(
+    routeCourse({
+      previousPoint: { position: { latitude: 0, longitude: 179.99 } },
+      nextPoint: { position: { latitude: 0, longitude: -179.9995 } }
+    })
+  )
   const adv = new RouteAdvancer(app, { minIntervalMs: 0 })
-  assert.strictEqual(await adv.check({ latitude: 0, longitude: 179.995 }), false, '~612 m before it')
-  assert.strictEqual(await adv.check({ latitude: 0, longitude: 179.9999 }), true, '~67 m before it, across 180°')
+  assert.strictEqual(
+    await adv.check({ latitude: 0, longitude: 179.995 }),
+    false,
+    '~612 m before it'
+  )
+  assert.strictEqual(
+    await adv.check({ latitude: 0, longitude: 179.9999 }),
+    true,
+    '~67 m before it, across 180°'
+  )
 })
 
 test('reverse routes step on in travel order, as the Course API counts them', async () => {
-  const app = mockApp(routeCourse({
-    activeRoute: { href: '/resources/routes/r1', pointIndex: 1, pointTotal: 3, reverse: true }
-  }))
+  const app = mockApp(
+    routeCourse({
+      activeRoute: { href: '/resources/routes/r1', pointIndex: 1, pointTotal: 3, reverse: true }
+    })
+  )
   const adv = new RouteAdvancer(app, { minIntervalMs: 0 })
   assert.strictEqual(await approach(adv), true)
-  assert.deepStrictEqual(app.activations, [{ href: '/resources/routes/r1', pointIndex: 2, reverse: true }])
+  assert.deepStrictEqual(app.activations, [
+    { href: '/resources/routes/r1', pointIndex: 2, reverse: true }
+  ])
 
-  const last = mockApp(routeCourse({
-    activeRoute: { href: '/resources/routes/r1', pointIndex: 2, pointTotal: 3, reverse: true }
-  }))
+  const last = mockApp(
+    routeCourse({
+      activeRoute: { href: '/resources/routes/r1', pointIndex: 2, pointTotal: 3, reverse: true }
+    })
+  )
   assert.strictEqual(await new RouteAdvancer(last, { minIntervalMs: 0 }).check(P1), false)
 })
 
@@ -256,8 +301,13 @@ test('does not activate after stop or when the course changed meanwhile', async 
   const adv = new RouteAdvancer(stopped, { minIntervalMs: 0 })
   assert.strictEqual(await adv.check(OUTSIDE), false)
   let release
-  const gate = new Promise((resolve) => { release = resolve })
-  stopped.getCourse = async () => { await gate; return stopped.course }
+  const gate = new Promise((resolve) => {
+    release = resolve
+  })
+  stopped.getCourse = async () => {
+    await gate
+    return stopped.course
+  }
   const pending = adv.check(INSIDE)
   adv.stop()
   release()
@@ -267,7 +317,8 @@ test('does not activate after stop or when the course changed meanwhile', async 
   const adv2 = new RouteAdvancer(cleared, { minIntervalMs: 0 })
   assert.strictEqual(await adv2.check(OUTSIDE), false)
   let calls = 0
-  cleared.getCourse = async () => (++calls === 1 ? cleared.course : routeCourse({ activeRoute: null }))
+  cleared.getCourse = async () =>
+    ++calls === 1 ? cleared.course : routeCourse({ activeRoute: null })
   assert.strictEqual(await adv2.check(INSIDE), false)
   assert.strictEqual(stopped.activations.length + cleared.activations.length, 0)
 })
@@ -340,7 +391,9 @@ test('caps the wheel-over distance at half of a short leg', async () => {
 })
 
 test('switches at the arrival circle without speed over ground', async () => {
-  const app = withRoute(mockApp(routeCourse({ arrivalCircle: 20 })), [P0, P1, EAST_OF_P1], { sog: null })
+  const app = withRoute(mockApp(routeCourse({ arrivalCircle: 20 })), [P0, P1, EAST_OF_P1], {
+    sog: null
+  })
   const adv = new RouteAdvancer(app, { minIntervalMs: 0, turnRate: 1.5 })
   assert.strictEqual(await adv.check(before(150)), false)
   assert.strictEqual(await adv.check(before(100)), false)
@@ -356,7 +409,10 @@ test('treats a waypoint passed between two position samples as passed, not turne
   }
   const adv = new RouteAdvancer(app, { minIntervalMs: 0, turnRate: 1.5 })
   const offset = 50 / M_PER_DEG
-  assert.strictEqual(await adv.check({ latitude: P1.latitude - 150 / M_PER_DEG, longitude: offset }), false)
+  assert.strictEqual(
+    await adv.check({ latitude: P1.latitude - 150 / M_PER_DEG, longitude: offset }),
+    false
+  )
   // The next sample, after a gap, is already 50 m past the waypoint and 50 m off the track.
   const past = { latitude: P1.latitude + 50 / M_PER_DEG, longitude: offset }
   assert.strictEqual(await adv.check(past), true)
@@ -375,10 +431,12 @@ test('does not anticipate a turn when well off the track', async () => {
 
 test('finds the next leg of a reversed route in travel order', async () => {
   const app = withRoute(
-    mockApp(routeCourse({
-      arrivalCircle: 20,
-      activeRoute: { href: '/resources/routes/r1', pointIndex: 1, pointTotal: 3, reverse: true }
-    })),
+    mockApp(
+      routeCourse({
+        arrivalCircle: 20,
+        activeRoute: { href: '/resources/routes/r1', pointIndex: 1, pointTotal: 3, reverse: true }
+      })
+    ),
     [P0, P1, EAST_OF_P1],
     { reverse: true }
   )
@@ -423,7 +481,11 @@ test('provider advances on position updates in any pilot mode and stops with the
 
 test('provider does not auto-advance when autoAdvanceRoute is off', () => {
   const app = mockApp(routeCourse())
-  const p = new AutopilotProvider(app, { deviceId: '711c', advertiseNavSource: false, autoAdvanceRoute: false })
+  const p = new AutopilotProvider(app, {
+    deviceId: '711c',
+    advertiseNavSource: false,
+    autoAdvanceRoute: false
+  })
   p.start()
   p.stop()
   assert.strictEqual(app.positionListeners.length, 0)

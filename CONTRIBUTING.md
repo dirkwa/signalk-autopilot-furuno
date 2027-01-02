@@ -2,9 +2,10 @@
 
 Bug reports, feature requests and pull requests are welcome.
 
-Run the tests before opening a PR:
+Format the code and run the tests before opening a PR:
 
 ```bash
+npm run format
 npm test
 ```
 

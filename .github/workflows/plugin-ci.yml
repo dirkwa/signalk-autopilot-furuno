@@ -1,9 +1,9 @@
 name: SignalK Plugin CI
 
-# SignalK's reusable plugin CI: tests on Linux x64/arm64, macOS and Windows
-# with Node 22 and 24, on armv7 (Cerbo GX) under QEMU, and installs the plugin
-# into a running Signal K server. The plugin registry reads the result of the
-# runs on main for the plugin's score.
+# SignalK's reusable plugin CI: checks style, tests on Linux x64 and arm64 with
+# its default Node versions, and installs the plugin into a running Signal K
+# server. The plugin registry reads the result of the runs on main for the
+# plugin's score.
 on:
   push:
     branches: [main]
@@ -25,4 +25,5 @@ jobs:
   plugin-ci:
     uses: SignalK/signalk-server/.github/workflows/plugin-ci.yml@master
     with:
+      format-check-command: npm run ci-lint
       enable-signalk-integration: true
