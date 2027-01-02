@@ -10,14 +10,14 @@ reviews:
     auto_incremental_review: true
     drafts: false
     ignore_title_keywords:
-      - "[skip review]"
-      - "WIP"
+      - '[skip review]'
+      - 'WIP'
     ignore_usernames:
-      - "dependabot[bot]"
-      - "github-actions[bot]"
+      - 'dependabot[bot]'
+      - 'github-actions[bot]'
 
   path_instructions:
-    - path: "**/*"
+    - path: '**/*'
       instructions: |
         Signal K server plugin: autopilot provider for the Furuno NavPilot over
         NMEA 2000. AGENTS.md holds the reasons behind the design; read it
@@ -31,7 +31,7 @@ reviews:
         - Versions are bumped by release-please only. Flag a changed `version`
           in any other pull request.
 
-    - path: "lib/**"
+    - path: 'lib/**'
       instructions: |
         - Every method that sends a command to the pilot calls
           `requireCommands()` first. Flag a path that reaches `N2KCommands`
@@ -44,7 +44,7 @@ reviews:
         - The set course comes with a reference, true or magnetic. Flag code
           that mixes the two.
 
-    - path: "{LICENSE.md,LICENSE-MIT-through-v0.1.0.txt}"
+    - path: '{LICENSE.md,LICENSE-MIT-through-v0.1.0.txt}'
       instructions: |
         The license is the copyright holder's decision. Do not suggest another
         one and do not suggest edits to either file.
