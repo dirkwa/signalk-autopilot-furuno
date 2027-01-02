@@ -5,10 +5,6 @@
     "checkJs": false,
     "moduleResolution": "node"
   },
-  "include": [
-    "*.js"
-  ],
-  "exclude": [
-    "node_modules"
-  ]
+  "include": ["*.js"],
+  "exclude": ["node_modules"]
 }
