@@ -1,6 +1,7 @@
 
 # TZ Pro 4.x sents in goto:
 
+```json
 {
   "pgn": 129285,
   "prio": 6,
@@ -35,7 +36,9 @@
   },
   "id": "navigationRouteWpInformation"
 }
+```
 
+```json
 {
   "pgn": 129284,
   "prio": 3,
@@ -62,7 +65,9 @@
   },
   "id": "navigationData"
 }
+```
 
+```json
 {
   "pgn": 129283,
   "prio": 3,
@@ -80,5 +85,6 @@
   },
   "id": "crossTrackError"
 }
+```
 
 
