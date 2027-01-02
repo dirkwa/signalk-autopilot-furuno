@@ -12,6 +12,10 @@
     "LICENSE-MIT-through-v0.1.0.txt"
   ],
   "scripts": {
+    "prettier": "prettier --write .",
+    "lint": "eslint --fix",
+    "format": "npm run prettier && npm run lint",
+    "ci-lint": "eslint && prettier --check .",
     "test": "node --test"
   },
   "keywords": [
@@ -43,6 +47,11 @@
     "node": ">=22.0.0"
   },
   "devDependencies": {
-    "@types/node": "^22.0.0"
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^22.0.0",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.3.0",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3"
   }
 }
